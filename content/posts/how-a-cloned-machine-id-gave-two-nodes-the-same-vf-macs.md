@@ -598,7 +598,7 @@ systemd makes a new ID when the file is missing or empty at boot. It first looks
 
 ## The fix
 
-I gave node 2 a new machine ID and rebooted it:
+I gave node 2 a new machine ID and rebooted it. The `dbg` function in this script runs a command on the node through `kubectl debug`:
 
 {{< code language="bash" title="new-machine-id.sh" open="false" >}}
 #!/bin/bash
@@ -761,11 +761,3 @@ NODE            MACHINE-ID
 ```
 
 Two nodes have a new ID, and the other 5 still share the ID of the image. Node 10.140.89.190 got its ID the same way, in the tests for part 2. Every node should have its own ID. If two nodes share one, anything that derives a value from the machine ID can collide. The VF MAC is the case I hit. A node needs a reboot after its ID changes, because its VFs keep their MACs until then. `vf-macs.sh` above prints the VF MACs of a node, so you can compare two nodes.
-
-The limits of these tests:
-
-- Two nodes of one shape, one image, and one version of systemd and of the operator.
-- I read the systemd source at the v255 tag. The nodes run the Ubuntu build 255.4.
-- The link file matches one PCI device ID. I tested it with two creations of the VFs on each node, one during a boot and one after.
-- The new machine ID test created the VFs during a boot, and 15 of 16 MACs were random.
-- I did not capture the RDMA packets of a failed rail. That part comes from the VF counters.
