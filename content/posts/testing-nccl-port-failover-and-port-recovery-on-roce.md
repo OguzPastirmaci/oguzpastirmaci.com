@@ -13,7 +13,7 @@ I tested both on two A100 nodes with NCCL 2.32.3, on 2026-11-11 and 2026-11-12 U
 
 The short version:
 
-- With both features off, a dead port either stalls the job or kills it. `NCCL_IB_TIMEOUT` and the length of the outage decide which one.
+- With both features off, a dead port either stalls the job or kills it. `NCCL_IB_TIMEOUT` and the length of the outage decide which one. I left `NCCL_IB_RETRY_CNT` at its default of 7.
 - Failover worked for one failed port in every test at timeout 17. The job continued on the other port of the NIC at half the bandwidth.
 - Recovery with only its own variable never gave a good result once it started. The job crashed or hung when the port came back, or it stayed at half the bandwidth.
 - Recovery worked for 20 and 60 second outages with the GPUDirect flush off. With the flush off, a 5 minute outage recovered in two runs with more recovery attempts and more `ibv_modify_qp` retries.
