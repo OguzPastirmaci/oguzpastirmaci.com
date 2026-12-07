@@ -9,7 +9,7 @@ description = "NCCL can move traffic off a failed RDMA port and return to it lat
 
 NCCL has two opt-in features for a failed RDMA port. Port failover moves the traffic of the failed port to another port. Port recovery returns the traffic to the port when it works again. Failover came in NCCL 2.29.7, and recovery came in 2.30.
 
-I tested both on two A100 nodes with NCCL 2.32.3, on 2026-11-11 and 2026-11-12 UTC. I took a port down under a running `all_reduce` and watched what the job did. This post shows the results.
+I tested both on two A100 nodes with NCCL 2.32.3. I took a port down under a running `all_reduce` and watched what the job did. This post shows the results.
 
 The short version:
 
@@ -393,4 +393,4 @@ The limits of these tests:
 - Most results are single runs. The crash at timeout 17 ran 3 times, and the 60 second recovery with the flush off ran twice.
 - Some failures do not show in every run. [Issue 2567](https://github.com/NVIDIA/nccl/issues/2567) reports a hang in 2 to 7% of runs, so a few good runs prove little. NVIDIA said on 2026-12-04 that a fix is coming.
 
-NCCL 2.32.6 came out two days before these tests, and 2.32.7 came out on 2026-11-24. I did not test them.
+I did not test the newer NCCL 2.32.6 and 2.32.7.
