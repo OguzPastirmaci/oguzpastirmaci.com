@@ -175,7 +175,7 @@ sudo mlxconfig -d 0000:0c:00.0 -y set KEEP_ETH_LINK_UP_P1=0 KEEP_ETH_LINK_UP_P2=
 
 I set both back to 1 after the tests. That needs another reboot.
 
-Second, the port came back by itself after 11 to 14 seconds. The rails of these nodes use 802.1X. About 7 seconds after the link dropped, a service on the node restarted `wpa_supplicant` for that rail. The restart brought the interface down and up, and that enabled the port again. I did not find which service does it.
+Second, the port came back by itself after 11 to 14 seconds. The rails of these nodes use 802.1X. About 7 seconds after the link dropped, Oracle Cloud Agent restarted `wpa_supplicant` for that rail. The restart brought the interface down and up, and that enabled the port again.
 
 So my script holds the port down. It sends the down command again each time the port leaves the Disabled state. A systemd timer brings the port back, even if the script dies.
 
