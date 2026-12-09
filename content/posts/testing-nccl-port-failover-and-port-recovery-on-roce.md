@@ -389,8 +389,6 @@ The 4 endpoints on that node gave up after 95 to 192 seconds, long before the po
 
 The limits of these tests:
 
-- Two nodes, one NIC type, one NCCL version, and one workload.
+- Two nodes, one NIC type, one NCCL version, and one workload. I did not test the newer NCCL 2.32.6 and 2.32.7.
 - Most results are single runs. The crash at timeout 17 ran 3 times, and the 60 second recovery with the flush off ran twice.
 - Some failures do not show in every run. [Issue 2567](https://github.com/NVIDIA/nccl/issues/2567) reports a hang in 2 to 7% of runs, so a few good runs prove little. NVIDIA said on 2026-12-04 that a fix is coming.
-
-I did not test the newer NCCL 2.32.6 and 2.32.7.
