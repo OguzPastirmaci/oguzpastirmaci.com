@@ -5,6 +5,12 @@ pre code {
   overflow-wrap: anywhere;
 }
 
+/* YAML indentation is syntax, so long lines scroll and do not wrap. */
+pre code.language-yaml {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
 /* A wide table scrolls inside its wrapper (layouts/_markup/render-table.html). */
 .table-wrap {
   overflow-x: auto;
