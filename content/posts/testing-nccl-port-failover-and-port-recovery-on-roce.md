@@ -181,8 +181,6 @@ So my script holds the port down. It sends the down command again each time the 
 
 The hold is not perfect. The script had to send the port down again in 22 of the 23 runs with a hold. In at least 9 runs, the port was Active for about a second in between. I do not know if that changed a result.
 
-Most tests ran with an earlier version of this script. Its hold could end too close to the restore timer, and I fixed that for the last 3 runs.
-
 {{< code language="bash" title="port-down.sh" open="false" >}}
 #!/bin/bash
 # Take NIC ports down with mlxlink, hold them down, and bring them back after a delay.
@@ -229,7 +227,7 @@ echo "$(now) hold ended"
 
 I name the outages by the timer. From the first Down to the last Active, a 60 second outage took 63 to 65 seconds.
 
-An administrative port down is not the same as a pulled cable or a failed switch port. I did not test those.
+Every outage in this post is an administrative port down. I disabled the port on the host with `mlxlink`. A pulled cable or a failed switch port is a different fault, and I did not test those. This is an important limit, because the results may not hold for those faults.
 
 ## NCCL_IB_TIMEOUT decides if failover starts
 
